@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>救護安全手冊 SAFER｜內政部消防署</title>
+<meta name="description" content="SAFER — Safety And Field Emergency Response Handbook。內政部消防署 2026 年發行之緊急救護人員安全手冊線上閱讀版（原書版／文字版雙模式、全文搜尋）。">
+<style>
+:root{--bar:#1e3f63;--bg:#e8ecef;--side:#fff;--ink:#1c2733;--acc:#1e3f63;--hl:#edf0f3;--fs:17px}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink)}
+header{position:fixed;top:0;left:0;right:0;height:52px;background:var(--bar);color:#fff;display:flex;align-items:center;gap:10px;padding:0 12px;z-index:30;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+header h1{font-size:15px;margin:0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+#cursec{font-size:12px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34vw}
+#menubtn{background:none;border:none;color:#fff;font-size:22px;cursor:pointer;padding:4px 6px;line-height:1}
+#pdfbtn{color:#fff;text-decoration:none;font-size:12px;border:1px solid rgba(255,255,255,.6);border-radius:6px;padding:4px 8px;white-space:nowrap}
+.ctrl{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.5);color:#fff;font-size:12px;border-radius:6px;padding:4px 8px;cursor:pointer;white-space:nowrap;line-height:1}
+.ctrl:active{background:rgba(255,255,255,.32)}
+#fsgrp{display:none;gap:4px}
+body.reflow #fsgrp{display:inline-flex}
+#sidebar{position:fixed;top:52px;bottom:0;left:0;width:320px;background:var(--side);overflow-y:auto;padding:10px 8px 40px;z-index:25;border-right:1px solid #d9d2d5;transition:transform .2s;-webkit-overflow-scrolling:touch}
+#main{margin-left:320px;padding:64px 8px 40px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.page{position:relative;width:100%;max-width:900px;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.15);border-radius:4px;overflow:hidden}
+.page img{display:block;width:100%;height:auto}
+.pnum{position:absolute;right:8px;bottom:6px;background:rgba(30,63,99,.75);color:#fff;font-size:11px;padding:2px 7px;border-radius:10px}
+#search{width:100%;padding:8px 10px;border:1px solid #ccc;border-radius:8px;font-size:14px;margin-bottom:8px}
+.xlink{display:block;background:var(--hl);border:1px solid var(--acc);border-radius:8px;padding:8px 10px;margin-bottom:6px;font-size:13px;font-weight:600;color:var(--acc);text-decoration:none}
+#results{margin-bottom:8px}
+#results a{display:block;padding:7px 8px;border-radius:6px;text-decoration:none;color:var(--ink);font-size:12.5px;line-height:1.45;border-bottom:1px solid #eee}
+#results a b{color:var(--acc)} #results a:hover{background:var(--hl)} #results .rp{color:var(--acc);font-weight:600}
+nav details{margin:2px 0}
+nav summary{cursor:pointer;font-weight:600;font-size:13.5px;padding:6px 6px;border-radius:6px;display:flex;align-items:center;gap:6px;list-style:none}
+nav summary::before{content:"\25B8";font-size:10px;transition:transform .15s;color:#999} nav details[open]>summary::before{transform:rotate(90deg)}
+nav summary:hover{background:var(--hl)} nav .golink{margin-left:auto;font-size:11px;color:#999;text-decoration:none;font-weight:400}
+nav details>a.leaf{margin-left:14px}
+a.leaf{display:flex;padding:5px 6px;font-size:12.5px;color:var(--ink);text-decoration:none;border-radius:6px;line-height:1.4;gap:6px}
+a.leaf .pg{margin-left:auto;color:#aaa;font-size:11px} a.leaf:hover{background:var(--hl)}
+a.leaf.cur,nav summary.cur{background:var(--acc);color:#fff} a.leaf.cur .pg,nav summary.cur .golink{color:#eee}
+#dim{display:none}
+@media (max-width:900px){
+ #sidebar{transform:translateX(-105%);width:min(84vw,330px);box-shadow:2px 0 12px rgba(0,0,0,.2)}
+ body.nav #sidebar{transform:none}
+ body.nav #dim{display:block;position:fixed;inset:52px 0 0 0;background:rgba(0,0,0,.35);z-index:20}
+ #main{margin-left:0;padding:60px 4px 30px} #cursec{display:none}
+}
+#totop{position:fixed;right:14px;bottom:18px;width:42px;height:42px;border-radius:50%;border:none;background:var(--bar);color:#fff;font-size:18px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .2s;z-index:15}
+body.scrolled #totop{opacity:.9;pointer-events:auto}
+.page .reflow{display:none}
+body.reflow .page{max-width:780px;background:#fff;padding:24px 28px 34px}
+body.reflow .page:not(.gpage)>img{display:none}
+.page .reflow figure.rfig{margin:1.3em 0 .3em;text-align:center}
+.page .reflow figure.rfig img{display:block;width:100%;max-width:640px;margin:0 auto;border:1px solid #e6e0e2;border-radius:5px}
+.page .reflow p.rcap{font-size:calc(var(--fs) - 2px);color:#777;text-align:center;margin:.5em 0 1.2em;line-height:1.6}
+body.reflow .page.gpage{padding:14px 14px 20px}
+body.reflow .page.gpage img{display:block;border:1px solid #e6e0e2;border-radius:4px}
+body.reflow .page .reflow{display:block}
+body.reflow .pnum{position:static;display:inline-block;margin-top:16px;background:#999}
+body.reflow .page.gpage .pnum{display:none}
+.page .reflow h2{font-size:calc(var(--fs) + 5px);color:var(--acc);margin:.1em 0 .7em;font-weight:700;border-bottom:2px solid var(--hl);padding-bottom:.25em}
+.page .reflow h3.note{font-size:calc(var(--fs) + 1px);color:#b45f06;margin:1.1em 0 .3em;font-weight:700}
+.page .reflow p{font-size:var(--fs);line-height:1.95;margin:.5em 0;text-align:justify;letter-spacing:.01em}
+.page .reflow .gcap{font-size:12.5px;color:#777;margin:10px 2px 0;font-weight:600}
+.page .reflow .gtext{margin-top:6px;font-size:13px}
+.page .reflow .gtext summary{cursor:pointer;color:var(--acc);font-size:12.5px;padding:4px 0}
+.page .reflow .gtext p,.page .reflow .gtext h2,.page .reflow .gtext h3{font-size:13px;line-height:1.7;color:#666}
+.page .reflow .gtext h2{border:none;font-size:14px}
+@media (max-width:900px){body.reflow .page{padding:16px 15px 24px}body.reflow .page.gpage{padding:10px 8px 16px}}
+</style>
+</head>
+<body>
+<header>
+ <button id="menubtn" aria-label="menu">&#9776;</button>
+ <h1>救護安全手冊</h1>
+ <span id="cursec"></span>
+ <span id="fsgrp"><button id="fsdec" class="ctrl">A&minus;</button><button id="fsinc" class="ctrl">A&#65291;</button></span>
+ <button id="modebtn" class="ctrl">文字版</button>
+ <a id="pdfbtn" href="NFA_EMS_Safety_Handbook_SAFER.pdf" download>下載PDF</a>
+</header>
+<div id="dim"></div>
+<aside id="sidebar">
+ <input id="search" type="search" placeholder="全文搜尋…">
+ <a class="xlink" href="https://www.nfa.gov.tw/cht/index.php?code=list&flag=detail&ids=72&article_id=21753">📕 消防署原始發布頁</a>
+ <div id="results"></div>
+ <nav><details open><summary>封面與目次<a class="golink" href="#p1">p.1</a></summary>
+<a class="leaf" href="#p1">封面<span class="pg">1</span></a>
+<a class="leaf" href="#p2">書名頁 SAFER<span class="pg">2</span></a>
+<a class="leaf" href="#p3">目次 CONTENTS<span class="pg">3</span></a>
+</details>
+<details open><summary>01 安全文化與勤務準備<a class="golink" href="#p5">p.5</a></summary>
+<a class="leaf" href="#p5">章名頁／編撰委員<span class="pg">5</span></a>
+<a class="leaf" href="#p7">本章要旨<span class="pg">7</span></a>
+<a class="leaf" href="#p9">第一節 EMS Safety 的目標與安全文化建立<span class="pg">9</span></a>
+<a class="leaf" href="#p11">第二節 每個人對安全的責任<span class="pg">11</span></a>
+<a class="leaf" href="#p13">第三節 勤務前身心狀態自我評估<span class="pg">13</span></a>
+<a class="leaf" href="#p15">第四節 創傷後壓力症候群 (PTSD) 與心理支持<span class="pg">15</span></a>
+<a class="leaf" href="#p17">第五節 人員的體能維持與職業傷害預防<span class="pg">17</span></a>
+<a class="leaf" href="#p19">第六節 用溝通與紀錄作為安全基礎<span class="pg">19</span></a>
+<a class="leaf" href="#p20">參考文獻<span class="pg">20</span></a>
+</details>
+<details open><summary>02 團隊資源管理與情境感知<a class="golink" href="#p23">p.23</a></summary>
+<a class="leaf" href="#p23">章名頁／編撰委員<span class="pg">23</span></a>
+<a class="leaf" href="#p25">本章要旨<span class="pg">25</span></a>
+<a class="leaf" href="#p26">第一節 TRM 的模組與限制<span class="pg">26</span></a>
+<a class="leaf" href="#p28">第二節 團隊角色與溝通<span class="pg">28</span></a>
+<a class="leaf" href="#p29">第三節 情境感知與風險掃描<span class="pg">29</span></a>
+<a class="leaf" href="#p30">第四節 派遣資訊的風險預判<span class="pg">30</span></a>
+<a class="leaf" href="#p31">第五節 公正文化 (Just Culture) 與無懼報告<span class="pg">31</span></a>
+<a class="leaf" href="#p33">第六節 認知偏差與自滿風險<span class="pg">33</span></a>
+<a class="leaf" href="#p34">參考文獻<span class="pg">34</span></a>
+</details>
+<details open><summary>03 救護車與道路安全<a class="golink" href="#p39">p.39</a></summary>
+<a class="leaf" href="#p39">章名頁／編撰委員<span class="pg">39</span></a>
+<a class="leaf" href="#p41">本章要旨<span class="pg">41</span></a>
+<a class="leaf" href="#p42">第一節 駕駛風險控制<span class="pg">42</span></a>
+<a class="leaf" href="#p46">第二節 防禦駕駛<span class="pg">46</span></a>
+<a class="leaf" href="#p52">第三節 常見救護車事故預防<span class="pg">52</span></a>
+<a class="leaf" href="#p56">第四節 道路作業威脅辨識<span class="pg">56</span></a>
+<a class="leaf" href="#p59">　　　　建立交通事故管理分區 (TIMA)<span class="pg">59</span></a>
+<a class="leaf" href="#p63">參考文獻<span class="pg">63</span></a>
+</details>
+<details open><summary>04 操作與現場安全<a class="golink" href="#p65">p.65</a></summary>
+<a class="leaf" href="#p65">章名頁／編撰委員<span class="pg">65</span></a>
+<a class="leaf" href="#p67">本章要旨<span class="pg">67</span></a>
+<a class="leaf" href="#p69">第一節 不安全現場評估<span class="pg">69</span></a>
+<a class="leaf" href="#p72">第二節 危害物質識別與區域劃分<span class="pg">72</span></a>
+<a class="leaf" href="#p74">第三節 高能見度 PPE<span class="pg">74</span></a>
+<a class="leaf" href="#p75">第四節 夜間與低能見度照明<span class="pg">75</span></a>
+<a class="leaf" href="#p76">第五節 醫療艙內安全<span class="pg">76</span></a>
+<a class="leaf" href="#p77">第六節 病人與器材固定<span class="pg">77</span></a>
+<a class="leaf" href="#p79">第七節 空中救護協同作業安全<span class="pg">79</span></a>
+<a class="leaf" href="#p82">參考文獻<span class="pg">82</span></a>
+</details>
+<details open><summary>05 臨床照護與病人安全<a class="golink" href="#p83">p.83</a></summary>
+<a class="leaf" href="#p83">章名頁／編撰委員<span class="pg">83</span></a>
+<a class="leaf" href="#p85">本章要旨<span class="pg">85</span></a>
+<a class="leaf" href="#p86">第一節 臨床救護要點<span class="pg">86</span></a>
+<a class="leaf" href="#p92">第二節 安全重點<span class="pg">92</span></a>
+<a class="leaf" href="#p94">第三節 臨床照護與病人安全的整合原則<span class="pg">94</span></a>
+<a class="leaf" href="#p101">參考文獻<span class="pg">101</span></a>
+</details>
+<details open><summary>06 暴力預防與降階應對<a class="golink" href="#p103">p.103</a></summary>
+<a class="leaf" href="#p103">章名頁／編撰委員<span class="pg">103</span></a>
+<a class="leaf" href="#p105">本章要旨<span class="pg">105</span></a>
+<a class="leaf" href="#p106">第一節 暴力風險辨識<span class="pg">106</span></a>
+<a class="leaf" href="#p109">第二節 情境降階技巧<span class="pg">109</span></a>
+<a class="leaf" href="#p111">第三節 現場安全應變原則<span class="pg">111</span></a>
+<a class="leaf" href="#p113">第四節 約束原則<span class="pg">113</span></a>
+<a class="leaf" href="#p114">第五節 與警方協同執行高風險案件<span class="pg">114</span></a>
+<a class="leaf" href="#p116">第六節 人員與安全優先<span class="pg">116</span></a>
+<a class="leaf" href="#p118">參考文獻<span class="pg">118</span></a>
+</details>
+<details open><summary>07 感染控制與除污<a class="golink" href="#p119">p.119</a></summary>
+<a class="leaf" href="#p119">章名頁／編撰委員<span class="pg">119</span></a>
+<a class="leaf" href="#p121">本章要旨<span class="pg">121</span></a>
+<a class="leaf" href="#p122">第一節 感染控制核心理念與標準防護措施<span class="pg">122</span></a>
+<a class="leaf" href="#p123">第二節 傳播途徑防護<span class="pg">123</span></a>
+<a class="leaf" href="#p125">第三節 PPE 的穿脫與管理<span class="pg">125</span></a>
+<a class="leaf" href="#p130">第四節 手部衛生<span class="pg">130</span></a>
+<a class="leaf" href="#p132">第五節 車輛與器材清潔與消毒<span class="pg">132</span></a>
+<a class="leaf" href="#p135">第六節 職業暴露處置與疫苗接種<span class="pg">135</span></a>
+<a class="leaf" href="#p138">第七節 病人源頭控制與安全文化<span class="pg">138</span></a>
+<a class="leaf" href="#p141">參考文獻<span class="pg">141</span></a>
+</details>
+<details open><summary>08 病人搬運與人體工學<a class="golink" href="#p143">p.143</a></summary>
+<a class="leaf" href="#p143">章名頁／編撰委員<span class="pg">143</span></a>
+<a class="leaf" href="#p145">本章要旨<span class="pg">145</span></a>
+<a class="leaf" href="#p146">第一節 人體工學與職業安全基本觀念<span class="pg">146</span></a>
+<a class="leaf" href="#p148">第二節 正確的抬舉與操作姿勢<span class="pg">148</span></a>
+<a class="leaf" href="#p151">第三節 輔助裝置的運用<span class="pg">151</span></a>
+<a class="leaf" href="#p152">第四節 多人協作與溝通機制<span class="pg">152</span></a>
+<a class="leaf" href="#p153">第五節 救護車內的作業安全<span class="pg">153</span></a>
+<a class="leaf" href="#p153">參考文獻<span class="pg">153</span></a>
+</details>
+<details open><summary>09 特殊與大量傷患事件<a class="golink" href="#p155">p.155</a></summary>
+<a class="leaf" href="#p155">章名頁／編撰委員<span class="pg">155</span></a>
+<a class="leaf" href="#p157">本章要旨<span class="pg">157</span></a>
+<a class="leaf" href="#p158">第一節 本章概述與作業核心<span class="pg">158</span></a>
+<a class="leaf" href="#p162">第二節 主動攻擊者事件 (Active Assailant) 應變<span class="pg">162</span></a>
+<a class="leaf" href="#p165">第三節 暖區 (Warm Zone) 作業規範<span class="pg">165</span></a>
+<a class="leaf" href="#p169">第四節 檢傷分類與傷患收集點 (CCP)<span class="pg">169</span></a>
+<a class="leaf" href="#p173">第五節 跨單位協作 (MAC)<span class="pg">173</span></a>
+<a class="leaf" href="#p174">第六節 戰術裝備、特殊危害與後續復原<span class="pg">174</span></a>
+<a class="leaf" href="#p176">參考文獻<span class="pg">176</span></a>
+<a class="leaf" href="#p177">附錄 救援任務小組 (RTF)<span class="pg">177</span></a>
+</details>
+<details open><summary>10 溝通、交接與法律責任<a class="golink" href="#p181">p.181</a></summary>
+<a class="leaf" href="#p181">章名頁／編撰委員<span class="pg">181</span></a>
+<a class="leaf" href="#p183">本章要旨<span class="pg">183</span></a>
+<a class="leaf" href="#p184">第一節 與病人溝通<span class="pg">184</span></a>
+<a class="leaf" href="#p186">第二節 結構化交接<span class="pg">186</span></a>
+<a class="leaf" href="#p188">第三節 救護紀錄表填寫<span class="pg">188</span></a>
+<a class="leaf" href="#p189">第四節 法律責任<span class="pg">189</span></a>
+<a class="leaf" href="#p192">參考文獻<span class="pg">192</span></a>
+</details>
+<details open><summary>11 個人健康與職業韌性<a class="golink" href="#p193">p.193</a></summary>
+<a class="leaf" href="#p193">章名頁／編撰委員<span class="pg">193</span></a>
+<a class="leaf" href="#p195">本章要旨<span class="pg">195</span></a>
+<a class="leaf" href="#p196">第一節 睡眠與疲勞管理<span class="pg">196</span></a>
+<a class="leaf" href="#p199">第二節 飲食與補水<span class="pg">199</span></a>
+<a class="leaf" href="#p202">第三節 壓力識別<span class="pg">202</span></a>
+<a class="leaf" href="#p208">第四節 自傷與心理危機識別<span class="pg">208</span></a>
+<a class="leaf" href="#p210">第五節 同儕支援<span class="pg">210</span></a>
+<a class="leaf" href="#p212">第六節 心理支持<span class="pg">212</span></a>
+<a class="leaf" href="#p214">第七節 心理韌性 (Resilience) 建立<span class="pg">214</span></a>
+<a class="leaf" href="#p218">參考文獻<span class="pg">218</span></a>
+</details>
+<details open><summary>12 案例討論與整合學習<a class="golink" href="#p219">p.219</a></summary>
+<a class="leaf" href="#p219">章名頁／編撰委員<span class="pg">219</span></a>
+<a class="leaf" href="#p221">本章要旨<span class="pg">221</span></a>
+<a class="leaf" href="#p222">案例學習與分析框架<span class="pg">222</span></a>
+<a class="leaf" href="#p223">案例一 院前心電圖與轉送決策<span class="pg">223</span></a>
+<a class="leaf" href="#p225">案例二 家暴現場的人身安全<span class="pg">225</span></a>
+<a class="leaf" href="#p227">案例三 交接與器材檢查<span class="pg">227</span></a>
+<a class="leaf" href="#p229">結語 從案例到文化<span class="pg">229</span></a>
+</details>
+<details open><summary>版權頁<a class="golink" href="#p231">p.231</a></summary>
+<a class="leaf" href="#p231">編輯委員會／版權資訊<span class="pg">231</span></a>
+</details></nav>
+</aside>
+<div id="main"><section class="page" id="p1" data-n="1"><img loading="lazy" decoding="async" src="pages/p001.webp" width="1241" height="1754" alt="p1"><span class="pnum">1 / 232</span></section>
+<section class="page" id="p2" data-n="2"><img loading="lazy" decoding="async" src="pages/p002.webp" width="1241" height="1754" alt="p2"><span class="pnum">2 / 232</span></section>
+<section class="page" id="p3" data-n="3"><img loading="lazy" decoding="async" src="pages/p003.webp" width="1241" height="1754" alt="p3"><span class="pnum">3 / 232</span></section>
+<section class="page" id="p4" data-n="4"><img loading="lazy" decoding="async" src="pages/p004.webp" width="1241" height="1754" alt="p4"><span class="pnum">4 / 232</span></section>
+<section class="page" id="p5" data-n="5"><img loading="lazy" decoding="async" src="pages/p005.webp" width="1241" height="1754" alt="p5"><span class="pnum">5 / 232</span></section>
+<section class="page" id="p6" data-n="6"><img loading="lazy" decoding="async" src="pages/p006.webp" width="1241" height="1754" alt="p6"><span class="pnum">6 / 232</span></section>
+<section class="page" id="p7" data-n="7"><img loading="lazy" decoding="async" src="pages/p007.webp" width="1241" height="1754" alt="p7"><span class="pnum">7 / 232</span></section>
+<section class="page" id="p8" data-n="8"><img loading="lazy" decoding="async" src="pages/p008.webp" width="1241" height="1754" alt="p8"><span class="pnum">8 / 232</span></section>
+<section class="page" id="p9" data-n="9"><img loading="lazy" decoding="async" src="pages/p009.webp" width="1241" height="1754" alt="p9"><span class="pnum">9 / 232</span></section>
+<section class="page" id="p10" data-n="10"><img loading="lazy" decoding="async" src="pages/p010.webp" width="1241" height="1754" alt="p10"><span class="pnum">10 / 232</span></section>
+<section class="page" id="p11" data-n="11"><img loading="lazy" decoding="async" src="pages/p011.webp" width="1241" height="1754" alt="p11"><span class="pnum">11 / 232</span></section>
+<section class="page" id="p12" data-n="12"><img loading="lazy" decoding="async" src="pages/p012.webp" width="1241" height="1754" alt="p12"><span class="pnum">12 / 232</span></section>
+<section class="page" id="p13" data-n="13"><img loading="lazy" decoding="async" src="pages/p013.webp" width="1241" height="1754" alt="p13"><span class="pnum">13 / 232</span></section>
+<section class="page" id="p14" data-n="14"><img loading="lazy" decoding="async" src="pages/p014.webp" width="1241" height="1754" alt="p14"><span class="pnum">14 / 232</span></section>
+<section class="page" id="p15" data-n="15"><img loading="lazy" decoding="async" src="pages/p015.webp" width="1241" height="1754" alt="p15"><span class="pnum">15 / 232</span></section>
+<section class="page" id="p16" data-n="16"><img loading="lazy" decoding="async" src="pages/p016.webp" width="1241" height="1754" alt="p16"><span class="pnum">16 / 232</span></section>
+<section class="page" id="p17" data-n="17"><img loading="lazy" decoding="async" src="pages/p017.webp" width="1241" height="1754" alt="p17"><span class="pnum">17 / 232</span></section>
+<section class="page" id="p18" data-n="18"><img loading="lazy" decoding="async" src="pages/p018.webp" width="1241" height="1754" alt="p18"><span class="pnum">18 / 232</span></section>
+<section class="page" id="p19" data-n="19"><img loading="lazy" decoding="async" src="pages/p019.webp" width="1241" height="1754" alt="p19"><span class="pnum">19 / 232</span></section>
+<section class="page" id="p20" data-n="20"><img loading="lazy" decoding="async" src="pages/p020.webp" width="1241" height="1754" alt="p20"><span class="pnum">20 / 232</span></section>
+<section class="page" id="p21" data-n="21"><img loading="lazy" decoding="async" src="pages/p021.webp" width="1241" height="1754" alt="p21"><span class="pnum">21 / 232</span></section>
+<section class="page" id="p22" data-n="22"><img loading="lazy" decoding="async" src="pages/p022.webp" width="1241" height="1754" alt="p22"><span class="pnum">22 / 232</span></section>
+<section class="page" id="p23" data-n="23"><img loading="lazy" decoding="async" src="pages/p023.webp" width="1241" height="1754" alt="p23"><span class="pnum">23 / 232</span></section>
+<section class="page" id="p24" data-n="24"><img loading="lazy" decoding="async" src="pages/p024.webp" width="1241" height="1754" alt="p24"><span class="pnum">24 / 232</span></section>
+<section class="page" id="p25" data-n="25"><img loading="lazy" decoding="async" src="pages/p025.webp" width="1241" height="1754" alt="p25"><span class="pnum">25 / 232</span></section>
+<section class="page" id="p26" data-n="26"><img loading="lazy" decoding="async" src="pages/p026.webp" width="1241" height="1754" alt="p26"><span class="pnum">26 / 232</span></section>
+<section class="page" id="p27" data-n="27"><img loading="lazy" decoding="async" src="pages/p027.webp" width="1241" height="1754" alt="p27"><span class="pnum">27 / 232</span></section>
+<section class="page" id="p28" data-n="28"><img loading="lazy" decoding="async" src="pages/p028.webp" width="1241" height="1754" alt="p28"><span class="pnum">28 / 232</span></section>
+<section class="page" id="p29" data-n="29"><img loading="lazy" decoding="async" src="pages/p029.webp" width="1241" height="1754" alt="p29"><span class="pnum">29 / 232</span></section>
+<section class="page" id="p30" data-n="30"><img loading="lazy" decoding="async" src="pages/p030.webp" width="1241" height="1754" alt="p30"><span class="pnum">30 / 232</span></section>
+<section class="page" id="p31" data-n="31"><img loading="lazy" decoding="async" src="pages/p031.webp" width="1241" height="1754" alt="p31"><span class="pnum">31 / 232</span></section>
+<section class="page" id="p32" data-n="32"><img loading="lazy" decoding="async" src="pages/p032.webp" width="1241" height="1754" alt="p32"><span class="pnum">32 / 232</span></section>
+<section class="page" id="p33" data-n="33"><img loading="lazy" decoding="async" src="pages/p033.webp" width="1241" height="1754" alt="p33"><span class="pnum">33 / 232</span></section>
+<section class="page" id="p34" data-n="34"><img loading="lazy" decoding="async" src="pages/p034.webp" width="1241" height="1754" alt="p34"><span class="pnum">34 / 232</span></section>
+<section class="page" id="p35" data-n="35"><img loading="lazy" decoding="async" src="pages/p035.webp" width="1241" height="1754" alt="p35"><span class="pnum">35 / 232</span></section>
+<section class="page" id="p36" data-n="36"><img loading="lazy" decoding="async" src="pages/p036.webp" width="1241" height="1754" alt="p36"><span class="pnum">36 / 232</span></section>
+<section class="page" id="p37" data-n="37"><img loading="lazy" decoding="async" src="pages/p037.webp" width="1241" height="1754" alt="p37"><span class="pnum">37 / 232</span></section>
+<section class="page" id="p38" data-n="38"><img loading="lazy" decoding="async" src="pages/p038.webp" width="1241" height="1754" alt="p38"><span class="pnum">38 / 232</span></section>
+<section class="page" id="p39" data-n="39"><img loading="lazy" decoding="async" src="pages/p039.webp" width="1241" height="1754" alt="p39"><span class="pnum">39 / 232</span></section>
+<section class="page" id="p40" data-n="40"><img loading="lazy" decoding="async" src="pages/p040.webp" width="1241" height="1754" alt="p40"><span class="pnum">40 / 232</span></section>
+<section class="page" id="p41" data-n="41"><img loading="lazy" decoding="async" src="pages/p041.webp" width="1241" height="1754" alt="p41"><span class="pnum">41 / 232</span></section>
+<section class="page" id="p42" data-n="42"><img loading="lazy" decoding="async" src="pages/p042.webp" width="1241" height="1754" alt="p42"><span class="pnum">42 / 232</span></section>
+<section class="page" id="p43" data-n="43"><img loading="lazy" decoding="async" src="pages/p043.webp" width="1241" height="1754" alt="p43"><span class="pnum">43 / 232</span></section>
+<section class="page" id="p44" data-n="44"><img loading="lazy" decoding="async" src="pages/p044.webp" width="1241" height="1754" alt="p44"><span class="pnum">44 / 232</span></section>
+<section class="page" id="p45" data-n="45"><img loading="lazy" decoding="async" src="pages/p045.webp" width="1241" height="1754" alt="p45"><span class="pnum">45 / 232</span></section>
+<section class="page" id="p46" data-n="46"><img loading="lazy" decoding="async" src="pages/p046.webp" width="1241" height="1754" alt="p46"><span class="pnum">46 / 232</span></section>
+<section class="page" id="p47" data-n="47"><img loading="lazy" decoding="async" src="pages/p047.webp" width="1241" height="1754" alt="p47"><span class="pnum">47 / 232</span></section>
+<section class="page" id="p48" data-n="48"><img loading="lazy" decoding="async" src="pages/p048.webp" width="1241" height="1754" alt="p48"><span class="pnum">48 / 232</span></section>
+<section class="page" id="p49" data-n="49"><img loading="lazy" decoding="async" src="pages/p049.webp" width="1241" height="1754" alt="p49"><span class="pnum">49 / 232</span></section>
+<section class="page" id="p50" data-n="50"><img loading="lazy" decoding="async" src="pages/p050.webp" width="1241" height="1754" alt="p50"><span class="pnum">50 / 232</span></section>
+<section class="page" id="p51" data-n="51"><img loading="lazy" decoding="async" src="pages/p051.webp" width="1241" height="1754" alt="p51"><span class="pnum">51 / 232</span></section>
+<section class="page" id="p52" data-n="52"><img loading="lazy" decoding="async" src="pages/p052.webp" width="1241" height="1754" alt="p52"><span class="pnum">52 / 232</span></section>
+<section class="page" id="p53" data-n="53"><img loading="lazy" decoding="async" src="pages/p053.webp" width="1241" height="1754" alt="p53"><span class="pnum">53 / 232</span></section>
+<section class="page" id="p54" data-n="54"><img loading="lazy" decoding="async" src="pages/p054.webp" width="1241" height="1754" alt="p54"><span class="pnum">54 / 232</span></section>
+<section class="page" id="p55" data-n="55"><img loading="lazy" decoding="async" src="pages/p055.webp" width="1241" height="1754" alt="p55"><span class="pnum">55 / 232</span></section>
+<section class="page" id="p56" data-n="56"><img loading="lazy" decoding="async" src="pages/p056.webp" width="1241" height="1754" alt="p56"><span class="pnum">56 / 232</span></section>
+<section class="page" id="p57" data-n="57"><img loading="lazy" decoding="async" src="pages/p057.webp" width="1241" height="1754" alt="p57"><span class="pnum">57 / 232</span></section>
+<section class="page" id="p58" data-n="58"><img loading="lazy" decoding="async" src="pages/p058.webp" width="1241" height="1754" alt="p58"><span class="pnum">58 / 232</span></section>
+<section class="page" id="p59" data-n="59"><img loading="lazy" decoding="async" src="pages/p059.webp" width="1241" height="1754" alt="p59"><span class="pnum">59 / 232</span></section>
+<section class="page" id="p60" data-n="60"><img loading="lazy" decoding="async" src="pages/p060.webp" width="1241" height="1754" alt="p60"><span class="pnum">60 / 232</span></section>
+<section class="page" id="p61" data-n="61"><img loading="lazy" decoding="async" src="pages/p061.webp" width="1241" height="1754" alt="p61"><span class="pnum">61 / 232</span></section>
+<section class="page" id="p62" data-n="62"><img loading="lazy" decoding="async" src="pages/p062.webp" width="1241" height="1754" alt="p62"><span class="pnum">62 / 232</span></section>
+<section class="page" id="p63" data-n="63"><img loading="lazy" decoding="async" src="pages/p063.webp" width="1241" height="1754" alt="p63"><span class="pnum">63 / 232</span></section>
+<section class="page" id="p64" data-n="64"><img loading="lazy" decoding="async" src="pages/p064.webp" width="1241" height="1754" alt="p64"><span class="pnum">64 / 232</span></section>
+<section class="page" id="p65" data-n="65"><img loading="lazy" decoding="async" src="pages/p065.webp" width="1241" height="1754" alt="p65"><span class="pnum">65 / 232</span></section>
+<section class="page" id="p66" data-n="66"><img loading="lazy" decoding="async" src="pages/p066.webp" width="1241" height="1754" alt="p66"><span class="pnum">66 / 232</span></section>
+<section class="page" id="p67" data-n="67"><img loading="lazy" decoding="async" src="pages/p067.webp" width="1241" height="1754" alt="p67"><span class="pnum">67 / 232</span></section>
+<section class="page" id="p68" data-n="68"><img loading="lazy" decoding="async" src="pages/p068.webp" width="1241" height="1754" alt="p68"><span class="pnum">68 / 232</span></section>
+<section class="page" id="p69" data-n="69"><img loading="lazy" decoding="async" src="pages/p069.webp" width="1241" height="1754" alt="p69"><span class="pnum">69 / 232</span></section>
+<section class="page" id="p70" data-n="70"><img loading="lazy" decoding="async" src="pages/p070.webp" width="1241" height="1754" alt="p70"><span class="pnum">70 / 232</span></section>
+<section class="page" id="p71" data-n="71"><img loading="lazy" decoding="async" src="pages/p071.webp" width="1241" height="1754" alt="p71"><span class="pnum">71 / 232</span></section>
+<section class="page" id="p72" data-n="72"><img loading="lazy" decoding="async" src="pages/p072.webp" width="1241" height="1754" alt="p72"><span class="pnum">72 / 232</span></section>
+<section class="page" id="p73" data-n="73"><img loading="lazy" decoding="async" src="pages/p073.webp" width="1241" height="1754" alt="p73"><span class="pnum">73 / 232</span></section>
+<section class="page" id="p74" data-n="74"><img loading="lazy" decoding="async" src="pages/p074.webp" width="1241" height="1754" alt="p74"><span class="pnum">74 / 232</span></section>
+<section class="page" id="p75" data-n="75"><img loading="lazy" decoding="async" src="pages/p075.webp" width="1241" height="1754" alt="p75"><span class="pnum">75 / 232</span></section>
+<section class="page" id="p76" data-n="76"><img loading="lazy" decoding="async" src="pages/p076.webp" width="1241" height="1754" alt="p76"><span class="pnum">76 / 232</span></section>
+<section class="page" id="p77" data-n="77"><img loading="lazy" decoding="async" src="pages/p077.webp" width="1241" height="1754" alt="p77"><span class="pnum">77 / 232</span></section>
+<section class="page" id="p78" data-n="78"><img loading="lazy" decoding="async" src="pages/p078.webp" width="1241" height="1754" alt="p78"><span class="pnum">78 / 232</span></section>
+<section class="page" id="p79" data-n="79"><img loading="lazy" decoding="async" src="pages/p079.webp" width="1241" height="1754" alt="p79"><span class="pnum">79 / 232</span></section>
+<section class="page" id="p80" data-n="80"><img loading="lazy" decoding="async" src="pages/p080.webp" width="1241" height="1754" alt="p80"><span class="pnum">80 / 232</span></section>
+<section class="page" id="p81" data-n="81"><img loading="lazy" decoding="async" src="pages/p081.webp" width="1241" height="1754" alt="p81"><span class="pnum">81 / 232</span></section>
+<section class="page" id="p82" data-n="82"><img loading="lazy" decoding="async" src="pages/p082.webp" width="1241" height="1754" alt="p82"><span class="pnum">82 / 232</span></section>
+<section class="page" id="p83" data-n="83"><img loading="lazy" decoding="async" src="pages/p083.webp" width="1241" height="1754" alt="p83"><span class="pnum">83 / 232</span></section>
+<section class="page" id="p84" data-n="84"><img loading="lazy" decoding="async" src="pages/p084.webp" width="1241" height="1754" alt="p84"><span class="pnum">84 / 232</span></section>
+<section class="page" id="p85" data-n="85"><img loading="lazy" decoding="async" src="pages/p085.webp" width="1241" height="1754" alt="p85"><span class="pnum">85 / 232</span></section>
+<section class="page" id="p86" data-n="86"><img loading="lazy" decoding="async" src="pages/p086.webp" width="1241" height="1754" alt="p86"><span class="pnum">86 / 232</span></section>
+<section class="page" id="p87" data-n="87"><img loading="lazy" decoding="async" src="pages/p087.webp" width="1241" height="1754" alt="p87"><span class="pnum">87 / 232</span></section>
+<section class="page" id="p88" data-n="88"><img loading="lazy" decoding="async" src="pages/p088.webp" width="1241" height="1754" alt="p88"><span class="pnum">88 / 232</span></section>
+<section class="page" id="p89" data-n="89"><img loading="lazy" decoding="async" src="pages/p089.webp" width="1241" height="1754" alt="p89"><span class="pnum">89 / 232</span></section>
+<section class="page" id="p90" data-n="90"><img loading="lazy" decoding="async" src="pages/p090.webp" width="1241" height="1754" alt="p90"><span class="pnum">90 / 232</span></section>
+<section class="page" id="p91" data-n="91"><img loading="lazy" decoding="async" src="pages/p091.webp" width="1241" height="1754" alt="p91"><span class="pnum">91 / 232</span></section>
+<section class="page" id="p92" data-n="92"><img loading="lazy" decoding="async" src="pages/p092.webp" width="1241" height="1754" alt="p92"><span class="pnum">92 / 232</span></section>
+<section class="page" id="p93" data-n="93"><img loading="lazy" decoding="async" src="pages/p093.webp" width="1241" height="1754" alt="p93"><span class="pnum">93 / 232</span></section>
+<section class="page" id="p94" data-n="94"><img loading="lazy" decoding="async" src="pages/p094.webp" width="1241" height="1754" alt="p94"><span class="pnum">94 / 232</span></section>
+<section class="page" id="p95" data-n="95"><img loading="lazy" decoding="async" src="pages/p095.webp" width="1241" height="1754" alt="p95"><span class="pnum">95 / 232</span></section>
+<section class="page" id="p96" data-n="96"><img loading="lazy" decoding="async" src="pages/p096.webp" width="1241" height="1754" alt="p96"><span class="pnum">96 / 232</span></section>
+<section class="page" id="p97" data-n="97"><img loading="lazy" decoding="async" src="pages/p097.webp" width="1241" height="1754" alt="p97"><span class="pnum">97 / 232</span></section>
+<section class="page" id="p98" data-n="98"><img loading="lazy" decoding="async" src="pages/p098.webp" width="1241" height="1754" alt="p98"><span class="pnum">98 / 232</span></section>
+<section class="page" id="p99" data-n="99"><img loading="lazy" decoding="async" src="pages/p099.webp" width="1241" height="1754" alt="p99"><span class="pnum">99 / 232</span></section>
+<section class="page" id="p100" data-n="100"><img loading="lazy" decoding="async" src="pages/p100.webp" width="1241" height="1754" alt="p100"><span class="pnum">100 / 232</span></section>
+<section class="page" id="p101" data-n="101"><img loading="lazy" decoding="async" src="pages/p101.webp" width="1241" height="1754" alt="p101"><span class="pnum">101 / 232</span></section>
+<section class="page" id="p102" data-n="102"><img loading="lazy" decoding="async" src="pages/p102.webp" width="1241" height="1754" alt="p102"><span class="pnum">102 / 232</span></section>
+<section class="page" id="p103" data-n="103"><img loading="lazy" decoding="async" src="pages/p103.webp" width="1241" height="1754" alt="p103"><span class="pnum">103 / 232</span></section>
+<section class="page" id="p104" data-n="104"><img loading="lazy" decoding="async" src="pages/p104.webp" width="1241" height="1754" alt="p104"><span class="pnum">104 / 232</span></section>
+<section class="page" id="p105" data-n="105"><img loading="lazy" decoding="async" src="pages/p105.webp" width="1241" height="1754" alt="p105"><span class="pnum">105 / 232</span></section>
+<section class="page" id="p106" data-n="106"><img loading="lazy" decoding="async" src="pages/p106.webp" width="1241" height="1754" alt="p106"><span class="pnum">106 / 232</span></section>
+<section class="page" id="p107" data-n="107"><img loading="lazy" decoding="async" src="pages/p107.webp" width="1241" height="1754" alt="p107"><span class="pnum">107 / 232</span></section>
+<section class="page" id="p108" data-n="108"><img loading="lazy" decoding="async" src="pages/p108.webp" width="1241" height="1754" alt="p108"><span class="pnum">108 / 232</span></section>
+<section class="page" id="p109" data-n="109"><img loading="lazy" decoding="async" src="pages/p109.webp" width="1241" height="1754" alt="p109"><span class="pnum">109 / 232</span></section>
+<section class="page" id="p110" data-n="110"><img loading="lazy" decoding="async" src="pages/p110.webp" width="1241" height="1754" alt="p110"><span class="pnum">110 / 232</span></section>
+<section class="page" id="p111" data-n="111"><img loading="lazy" decoding="async" src="pages/p111.webp" width="1241" height="1754" alt="p111"><span class="pnum">111 / 232</span></section>
+<section class="page" id="p112" data-n="112"><img loading="lazy" decoding="async" src="pages/p112.webp" width="1241" height="1754" alt="p112"><span class="pnum">112 / 232</span></section>
+<section class="page" id="p113" data-n="113"><img loading="lazy" decoding="async" src="pages/p113.webp" width="1241" height="1754" alt="p113"><span class="pnum">113 / 232</span></section>
+<section class="page" id="p114" data-n="114"><img loading="lazy" decoding="async" src="pages/p114.webp" width="1241" height="1754" alt="p114"><span class="pnum">114 / 232</span></section>
+<section class="page" id="p115" data-n="115"><img loading="lazy" decoding="async" src="pages/p115.webp" width="1241" height="1754" alt="p115"><span class="pnum">115 / 232</span></section>
+<section class="page" id="p116" data-n="116"><img loading="lazy" decoding="async" src="pages/p116.webp" width="1241" height="1754" alt="p116"><span class="pnum">116 / 232</span></section>
+<section class="page" id="p117" data-n="117"><img loading="lazy" decoding="async" src="pages/p117.webp" width="1241" height="1754" alt="p117"><span class="pnum">117 / 232</span></section>
+<section class="page" id="p118" data-n="118"><img loading="lazy" decoding="async" src="pages/p118.webp" width="1241" height="1754" alt="p118"><span class="pnum">118 / 232</span></section>
+<section class="page" id="p119" data-n="119"><img loading="lazy" decoding="async" src="pages/p119.webp" width="1241" height="1754" alt="p119"><span class="pnum">119 / 232</span></section>
+<section class="page" id="p120" data-n="120"><img loading="lazy" decoding="async" src="pages/p120.webp" width="1241" height="1754" alt="p120"><span class="pnum">120 / 232</span></section>
+<section class="page" id="p121" data-n="121"><img loading="lazy" decoding="async" src="pages/p121.webp" width="1241" height="1754" alt="p121"><span class="pnum">121 / 232</span></section>
+<section class="page" id="p122" data-n="122"><img loading="lazy" decoding="async" src="pages/p122.webp" width="1241" height="1754" alt="p122"><span class="pnum">122 / 232</span></section>
+<section class="page" id="p123" data-n="123"><img loading="lazy" decoding="async" src="pages/p123.webp" width="1241" height="1754" alt="p123"><span class="pnum">123 / 232</span></section>
+<section class="page" id="p124" data-n="124"><img loading="lazy" decoding="async" src="pages/p124.webp" width="1241" height="1754" alt="p124"><span class="pnum">124 / 232</span></section>
+<section class="page" id="p125" data-n="125"><img loading="lazy" decoding="async" src="pages/p125.webp" width="1241" height="1754" alt="p125"><span class="pnum">125 / 232</span></section>
+<section class="page" id="p126" data-n="126"><img loading="lazy" decoding="async" src="pages/p126.webp" width="1241" height="1754" alt="p126"><span class="pnum">126 / 232</span></section>
+<section class="page" id="p127" data-n="127"><img loading="lazy" decoding="async" src="pages/p127.webp" width="1241" height="1754" alt="p127"><span class="pnum">127 / 232</span></section>
+<section class="page" id="p128" data-n="128"><img loading="lazy" decoding="async" src="pages/p128.webp" width="1241" height="1754" alt="p128"><span class="pnum">128 / 232</span></section>
+<section class="page" id="p129" data-n="129"><img loading="lazy" decoding="async" src="pages/p129.webp" width="1241" height="1754" alt="p129"><span class="pnum">129 / 232</span></section>
+<section class="page" id="p130" data-n="130"><img loading="lazy" decoding="async" src="pages/p130.webp" width="1241" height="1754" alt="p130"><span class="pnum">130 / 232</span></section>
+<section class="page" id="p131" data-n="131"><img loading="lazy" decoding="async" src="pages/p131.webp" width="1241" height="1754" alt="p131"><span class="pnum">131 / 232</span></section>
+<section class="page" id="p132" data-n="132"><img loading="lazy" decoding="async" src="pages/p132.webp" width="1241" height="1754" alt="p132"><span class="pnum">132 / 232</span></section>
+<section class="page" id="p133" data-n="133"><img loading="lazy" decoding="async" src="pages/p133.webp" width="1241" height="1754" alt="p133"><span class="pnum">133 / 232</span></section>
+<section class="page" id="p134" data-n="134"><img loading="lazy" decoding="async" src="pages/p134.webp" width="1241" height="1754" alt="p134"><span class="pnum">134 / 232</span></section>
+<section class="page" id="p135" data-n="135"><img loading="lazy" decoding="async" src="pages/p135.webp" width="1241" height="1754" alt="p135"><span class="pnum">135 / 232</span></section>
+<section class="page" id="p136" data-n="136"><img loading="lazy" decoding="async" src="pages/p136.webp" width="1241" height="1754" alt="p136"><span class="pnum">136 / 232</span></section>
+<section class="page" id="p137" data-n="137"><img loading="lazy" decoding="async" src="pages/p137.webp" width="1241" height="1754" alt="p137"><span class="pnum">137 / 232</span></section>
+<section class="page" id="p138" data-n="138"><img loading="lazy" decoding="async" src="pages/p138.webp" width="1241" height="1754" alt="p138"><span class="pnum">138 / 232</span></section>
+<section class="page" id="p139" data-n="139"><img loading="lazy" decoding="async" src="pages/p139.webp" width="1241" height="1754" alt="p139"><span class="pnum">139 / 232</span></section>
+<section class="page" id="p140" data-n="140"><img loading="lazy" decoding="async" src="pages/p140.webp" width="1241" height="1754" alt="p140"><span class="pnum">140 / 232</span></section>
+<section class="page" id="p141" data-n="141"><img loading="lazy" decoding="async" src="pages/p141.webp" width="1241" height="1754" alt="p141"><span class="pnum">141 / 232</span></section>
+<section class="page" id="p142" data-n="142"><img loading="lazy" decoding="async" src="pages/p142.webp" width="1241" height="1754" alt="p142"><span class="pnum">142 / 232</span></section>
+<section class="page" id="p143" data-n="143"><img loading="lazy" decoding="async" src="pages/p143.webp" width="1241" height="1754" alt="p143"><span class="pnum">143 / 232</span></section>
+<section class="page" id="p144" data-n="144"><img loading="lazy" decoding="async" src="pages/p144.webp" width="1241" height="1754" alt="p144"><span class="pnum">144 / 232</span></section>
+<section class="page" id="p145" data-n="145"><img loading="lazy" decoding="async" src="pages/p145.webp" width="1241" height="1754" alt="p145"><span class="pnum">145 / 232</span></section>
+<section class="page" id="p146" data-n="146"><img loading="lazy" decoding="async" src="pages/p146.webp" width="1241" height="1754" alt="p146"><span class="pnum">146 / 232</span></section>
+<section class="page" id="p147" data-n="147"><img loading="lazy" decoding="async" src="pages/p147.webp" width="1241" height="1754" alt="p147"><span class="pnum">147 / 232</span></section>
+<section class="page" id="p148" data-n="148"><img loading="lazy" decoding="async" src="pages/p148.webp" width="1241" height="1754" alt="p148"><span class="pnum">148 / 232</span></section>
+<section class="page" id="p149" data-n="149"><img loading="lazy" decoding="async" src="pages/p149.webp" width="1241" height="1754" alt="p149"><span class="pnum">149 / 232</span></section>
+<section class="page" id="p150" data-n="150"><img loading="lazy" decoding="async" src="pages/p150.webp" width="1241" height="1754" alt="p150"><span class="pnum">150 / 232</span></section>
+<section class="page" id="p151" data-n="151"><img loading="lazy" decoding="async" src="pages/p151.webp" width="1241" height="1754" alt="p151"><span class="pnum">151 / 232</span></section>
+<section class="page" id="p152" data-n="152"><img loading="lazy" decoding="async" src="pages/p152.webp" width="1241" height="1754" alt="p152"><span class="pnum">152 / 232</span></section>
+<section class="page" id="p153" data-n="153"><img loading="lazy" decoding="async" src="pages/p153.webp" width="1241" height="1754" alt="p153"><span class="pnum">153 / 232</span></section>
+<section class="page" id="p154" data-n="154"><img loading="lazy" decoding="async" src="pages/p154.webp" width="1241" height="1754" alt="p154"><span class="pnum">154 / 232</span></section>
+<section class="page" id="p155" data-n="155"><img loading="lazy" decoding="async" src="pages/p155.webp" width="1241" height="1754" alt="p155"><span class="pnum">155 / 232</span></section>
+<section class="page" id="p156" data-n="156"><img loading="lazy" decoding="async" src="pages/p156.webp" width="1241" height="1754" alt="p156"><span class="pnum">156 / 232</span></section>
+<section class="page" id="p157" data-n="157"><img loading="lazy" decoding="async" src="pages/p157.webp" width="1241" height="1754" alt="p157"><span class="pnum">157 / 232</span></section>
+<section class="page" id="p158" data-n="158"><img loading="lazy" decoding="async" src="pages/p158.webp" width="1241" height="1754" alt="p158"><span class="pnum">158 / 232</span></section>
+<section class="page" id="p159" data-n="159"><img loading="lazy" decoding="async" src="pages/p159.webp" width="1241" height="1754" alt="p159"><span class="pnum">159 / 232</span></section>
+<section class="page" id="p160" data-n="160"><img loading="lazy" decoding="async" src="pages/p160.webp" width="1241" height="1754" alt="p160"><span class="pnum">160 / 232</span></section>
+<section class="page" id="p161" data-n="161"><img loading="lazy" decoding="async" src="pages/p161.webp" width="1241" height="1754" alt="p161"><span class="pnum">161 / 232</span></section>
+<section class="page" id="p162" data-n="162"><img loading="lazy" decoding="async" src="pages/p162.webp" width="1241" height="1754" alt="p162"><span class="pnum">162 / 232</span></section>
+<section class="page" id="p163" data-n="163"><img loading="lazy" decoding="async" src="pages/p163.webp" width="1241" height="1754" alt="p163"><span class="pnum">163 / 232</span></section>
+<section class="page" id="p164" data-n="164"><img loading="lazy" decoding="async" src="pages/p164.webp" width="1241" height="1754" alt="p164"><span class="pnum">164 / 232</span></section>
+<section class="page" id="p165" data-n="165"><img loading="lazy" decoding="async" src="pages/p165.webp" width="1241" height="1754" alt="p165"><span class="pnum">165 / 232</span></section>
+<section class="page" id="p166" data-n="166"><img loading="lazy" decoding="async" src="pages/p166.webp" width="1241" height="1754" alt="p166"><span class="pnum">166 / 232</span></section>
+<section class="page" id="p167" data-n="167"><img loading="lazy" decoding="async" src="pages/p167.webp" width="1241" height="1754" alt="p167"><span class="pnum">167 / 232</span></section>
+<section class="page" id="p168" data-n="168"><img loading="lazy" decoding="async" src="pages/p168.webp" width="1241" height="1754" alt="p168"><span class="pnum">168 / 232</span></section>
+<section class="page" id="p169" data-n="169"><img loading="lazy" decoding="async" src="pages/p169.webp" width="1241" height="1754" alt="p169"><span class="pnum">169 / 232</span></section>
+<section class="page" id="p170" data-n="170"><img loading="lazy" decoding="async" src="pages/p170.webp" width="1241" height="1754" alt="p170"><span class="pnum">170 / 232</span></section>
+<section class="page" id="p171" data-n="171"><img loading="lazy" decoding="async" src="pages/p171.webp" width="1241" height="1754" alt="p171"><span class="pnum">171 / 232</span></section>
+<section class="page" id="p172" data-n="172"><img loading="lazy" decoding="async" src="pages/p172.webp" width="1241" height="1754" alt="p172"><span class="pnum">172 / 232</span></section>
+<section class="page" id="p173" data-n="173"><img loading="lazy" decoding="async" src="pages/p173.webp" width="1241" height="1754" alt="p173"><span class="pnum">173 / 232</span></section>
+<section class="page" id="p174" data-n="174"><img loading="lazy" decoding="async" src="pages/p174.webp" width="1241" height="1754" alt="p174"><span class="pnum">174 / 232</span></section>
+<section class="page" id="p175" data-n="175"><img loading="lazy" decoding="async" src="pages/p175.webp" width="1241" height="1754" alt="p175"><span class="pnum">175 / 232</span></section>
+<section class="page" id="p176" data-n="176"><img loading="lazy" decoding="async" src="pages/p176.webp" width="1241" height="1754" alt="p176"><span class="pnum">176 / 232</span></section>
+<section class="page" id="p177" data-n="177"><img loading="lazy" decoding="async" src="pages/p177.webp" width="1241" height="1754" alt="p177"><span class="pnum">177 / 232</span></section>
+<section class="page" id="p178" data-n="178"><img loading="lazy" decoding="async" src="pages/p178.webp" width="1241" height="1754" alt="p178"><span class="pnum">178 / 232</span></section>
+<section class="page" id="p179" data-n="179"><img loading="lazy" decoding="async" src="pages/p179.webp" width="1241" height="1754" alt="p179"><span class="pnum">179 / 232</span></section>
+<section class="page" id="p180" data-n="180"><img loading="lazy" decoding="async" src="pages/p180.webp" width="1241" height="1754" alt="p180"><span class="pnum">180 / 232</span></section>
+<section class="page" id="p181" data-n="181"><img loading="lazy" decoding="async" src="pages/p181.webp" width="1241" height="1754" alt="p181"><span class="pnum">181 / 232</span></section>
+<section class="page" id="p182" data-n="182"><img loading="lazy" decoding="async" src="pages/p182.webp" width="1241" height="1754" alt="p182"><span class="pnum">182 / 232</span></section>
+<section class="page" id="p183" data-n="183"><img loading="lazy" decoding="async" src="pages/p183.webp" width="1241" height="1754" alt="p183"><span class="pnum">183 / 232</span></section>
+<section class="page" id="p184" data-n="184"><img loading="lazy" decoding="async" src="pages/p184.webp" width="1241" height="1754" alt="p184"><span class="pnum">184 / 232</span></section>
+<section class="page" id="p185" data-n="185"><img loading="lazy" decoding="async" src="pages/p185.webp" width="1241" height="1754" alt="p185"><span class="pnum">185 / 232</span></section>
+<section class="page" id="p186" data-n="186"><img loading="lazy" decoding="async" src="pages/p186.webp" width="1241" height="1754" alt="p186"><span class="pnum">186 / 232</span></section>
+<section class="page" id="p187" data-n="187"><img loading="lazy" decoding="async" src="pages/p187.webp" width="1241" height="1754" alt="p187"><span class="pnum">187 / 232</span></section>
+<section class="page" id="p188" data-n="188"><img loading="lazy" decoding="async" src="pages/p188.webp" width="1241" height="1754" alt="p188"><span class="pnum">188 / 232</span></section>
+<section class="page" id="p189" data-n="189"><img loading="lazy" decoding="async" src="pages/p189.webp" width="1241" height="1754" alt="p189"><span class="pnum">189 / 232</span></section>
+<section class="page" id="p190" data-n="190"><img loading="lazy" decoding="async" src="pages/p190.webp" width="1241" height="1754" alt="p190"><span class="pnum">190 / 232</span></section>
+<section class="page" id="p191" data-n="191"><img loading="lazy" decoding="async" src="pages/p191.webp" width="1241" height="1754" alt="p191"><span class="pnum">191 / 232</span></section>
+<section class="page" id="p192" data-n="192"><img loading="lazy" decoding="async" src="pages/p192.webp" width="1241" height="1754" alt="p192"><span class="pnum">192 / 232</span></section>
+<section class="page" id="p193" data-n="193"><img loading="lazy" decoding="async" src="pages/p193.webp" width="1241" height="1754" alt="p193"><span class="pnum">193 / 232</span></section>
+<section class="page" id="p194" data-n="194"><img loading="lazy" decoding="async" src="pages/p194.webp" width="1241" height="1754" alt="p194"><span class="pnum">194 / 232</span></section>
+<section class="page" id="p195" data-n="195"><img loading="lazy" decoding="async" src="pages/p195.webp" width="1241" height="1754" alt="p195"><span class="pnum">195 / 232</span></section>
+<section class="page" id="p196" data-n="196"><img loading="lazy" decoding="async" src="pages/p196.webp" width="1241" height="1754" alt="p196"><span class="pnum">196 / 232</span></section>
+<section class="page" id="p197" data-n="197"><img loading="lazy" decoding="async" src="pages/p197.webp" width="1241" height="1754" alt="p197"><span class="pnum">197 / 232</span></section>
+<section class="page" id="p198" data-n="198"><img loading="lazy" decoding="async" src="pages/p198.webp" width="1241" height="1754" alt="p198"><span class="pnum">198 / 232</span></section>
+<section class="page" id="p199" data-n="199"><img loading="lazy" decoding="async" src="pages/p199.webp" width="1241" height="1754" alt="p199"><span class="pnum">199 / 232</span></section>
+<section class="page" id="p200" data-n="200"><img loading="lazy" decoding="async" src="pages/p200.webp" width="1241" height="1754" alt="p200"><span class="pnum">200 / 232</span></section>
+<section class="page" id="p201" data-n="201"><img loading="lazy" decoding="async" src="pages/p201.webp" width="1241" height="1754" alt="p201"><span class="pnum">201 / 232</span></section>
+<section class="page" id="p202" data-n="202"><img loading="lazy" decoding="async" src="pages/p202.webp" width="1241" height="1754" alt="p202"><span class="pnum">202 / 232</span></section>
+<section class="page" id="p203" data-n="203"><img loading="lazy" decoding="async" src="pages/p203.webp" width="1241" height="1754" alt="p203"><span class="pnum">203 / 232</span></section>
+<section class="page" id="p204" data-n="204"><img loading="lazy" decoding="async" src="pages/p204.webp" width="1241" height="1754" alt="p204"><span class="pnum">204 / 232</span></section>
+<section class="page" id="p205" data-n="205"><img loading="lazy" decoding="async" src="pages/p205.webp" width="1241" height="1754" alt="p205"><span class="pnum">205 / 232</span></section>
+<section class="page" id="p206" data-n="206"><img loading="lazy" decoding="async" src="pages/p206.webp" width="1241" height="1754" alt="p206"><span class="pnum">206 / 232</span></section>
+<section class="page" id="p207" data-n="207"><img loading="lazy" decoding="async" src="pages/p207.webp" width="1241" height="1754" alt="p207"><span class="pnum">207 / 232</span></section>
+<section class="page" id="p208" data-n="208"><img loading="lazy" decoding="async" src="pages/p208.webp" width="1241" height="1754" alt="p208"><span class="pnum">208 / 232</span></section>
+<section class="page" id="p209" data-n="209"><img loading="lazy" decoding="async" src="pages/p209.webp" width="1241" height="1754" alt="p209"><span class="pnum">209 / 232</span></section>
+<section class="page" id="p210" data-n="210"><img loading="lazy" decoding="async" src="pages/p210.webp" width="1241" height="1754" alt="p210"><span class="pnum">210 / 232</span></section>
+<section class="page" id="p211" data-n="211"><img loading="lazy" decoding="async" src="pages/p211.webp" width="1241" height="1754" alt="p211"><span class="pnum">211 / 232</span></section>
+<section class="page" id="p212" data-n="212"><img loading="lazy" decoding="async" src="pages/p212.webp" width="1241" height="1754" alt="p212"><span class="pnum">212 / 232</span></section>
+<section class="page" id="p213" data-n="213"><img loading="lazy" decoding="async" src="pages/p213.webp" width="1241" height="1754" alt="p213"><span class="pnum">213 / 232</span></section>
+<section class="page" id="p214" data-n="214"><img loading="lazy" decoding="async" src="pages/p214.webp" width="1241" height="1754" alt="p214"><span class="pnum">214 / 232</span></section>
+<section class="page" id="p215" data-n="215"><img loading="lazy" decoding="async" src="pages/p215.webp" width="1241" height="1754" alt="p215"><span class="pnum">215 / 232</span></section>
+<section class="page" id="p216" data-n="216"><img loading="lazy" decoding="async" src="pages/p216.webp" width="1241" height="1754" alt="p216"><span class="pnum">216 / 232</span></section>
+<section class="page" id="p217" data-n="217"><img loading="lazy" decoding="async" src="pages/p217.webp" width="1241" height="1754" alt="p217"><span class="pnum">217 / 232</span></section>
+<section class="page" id="p218" data-n="218"><img loading="lazy" decoding="async" src="pages/p218.webp" width="1241" height="1754" alt="p218"><span class="pnum">218 / 232</span></section>
+<section class="page" id="p219" data-n="219"><img loading="lazy" decoding="async" src="pages/p219.webp" width="1241" height="1754" alt="p219"><span class="pnum">219 / 232</span></section>
+<section class="page" id="p220" data-n="220"><img loading="lazy" decoding="async" src="pages/p220.webp" width="1241" height="1754" alt="p220"><span class="pnum">220 / 232</span></section>
+<section class="page" id="p221" data-n="221"><img loading="lazy" decoding="async" src="pages/p221.webp" width="1241" height="1754" alt="p221"><span class="pnum">221 / 232</span></section>
+<section class="page" id="p222" data-n="222"><img loading="lazy" decoding="async" src="pages/p222.webp" width="1241" height="1754" alt="p222"><span class="pnum">222 / 232</span></section>
+<section class="page" id="p223" data-n="223"><img loading="lazy" decoding="async" src="pages/p223.webp" width="1241" height="1754" alt="p223"><span class="pnum">223 / 232</span></section>
+<section class="page" id="p224" data-n="224"><img loading="lazy" decoding="async" src="pages/p224.webp" width="1241" height="1754" alt="p224"><span class="pnum">224 / 232</span></section>
+<section class="page" id="p225" data-n="225"><img loading="lazy" decoding="async" src="pages/p225.webp" width="1241" height="1754" alt="p225"><span class="pnum">225 / 232</span></section>
+<section class="page" id="p226" data-n="226"><img loading="lazy" decoding="async" src="pages/p226.webp" width="1241" height="1754" alt="p226"><span class="pnum">226 / 232</span></section>
+<section class="page" id="p227" data-n="227"><img loading="lazy" decoding="async" src="pages/p227.webp" width="1241" height="1754" alt="p227"><span class="pnum">227 / 232</span></section>
+<section class="page" id="p228" data-n="228"><img loading="lazy" decoding="async" src="pages/p228.webp" width="1241" height="1754" alt="p228"><span class="pnum">228 / 232</span></section>
+<section class="page" id="p229" data-n="229"><img loading="lazy" decoding="async" src="pages/p229.webp" width="1241" height="1754" alt="p229"><span class="pnum">229 / 232</span></section>
+<section class="page" id="p230" data-n="230"><img loading="lazy" decoding="async" src="pages/p230.webp" width="1241" height="1754" alt="p230"><span class="pnum">230 / 232</span></section>
+<section class="page" id="p231" data-n="231"><img loading="lazy" decoding="async" src="pages/p231.webp" width="1241" height="1754" alt="p231"><span class="pnum">231 / 232</span></section>
+<section class="page" id="p232" data-n="232"><img loading="lazy" decoding="async" src="pages/p232.webp" width="1241" height="1754" alt="p232"><span class="pnum">232 / 232</span></section></div>
+<button id="totop" aria-label="top">&#8593;</button>
+<script>
+const SEC=[[1, "封面"], [2, "書名頁 SAFER"], [3, "目次 CONTENTS"], [5, "章名頁／編撰委員"], [7, "本章要旨"], [9, "第一節 EMS Safety 的目標與安全文化建立"], [11, "第二節 每個人對安全的責任"], [13, "第三節 勤務前身心狀態自我評估"], [15, "第四節 創傷後壓力症候群 (PTSD) 與心理支持"], [17, "第五節 人員的體能維持與職業傷害預防"], [19, "第六節 用溝通與紀錄作為安全基礎"], [20, "參考文獻"], [23, "章名頁／編撰委員"], [25, "本章要旨"], [26, "第一節 TRM 的模組與限制"], [28, "第二節 團隊角色與溝通"], [29, "第三節 情境感知與風險掃描"], [30, "第四節 派遣資訊的風險預判"], [31, "第五節 公正文化 (Just Culture) 與無懼報告"], [33, "第六節 認知偏差與自滿風險"], [34, "參考文獻"], [39, "章名頁／編撰委員"], [41, "本章要旨"], [42, "第一節 駕駛風險控制"], [46, "第二節 防禦駕駛"], [52, "第三節 常見救護車事故預防"], [56, "第四節 道路作業威脅辨識"], [59, "　　　　建立交通事故管理分區 (TIMA)"], [63, "參考文獻"], [65, "章名頁／編撰委員"], [67, "本章要旨"], [69, "第一節 不安全現場評估"], [72, "第二節 危害物質識別與區域劃分"], [74, "第三節 高能見度 PPE"], [75, "第四節 夜間與低能見度照明"], [76, "第五節 醫療艙內安全"], [77, "第六節 病人與器材固定"], [79, "第七節 空中救護協同作業安全"], [82, "參考文獻"], [83, "章名頁／編撰委員"], [85, "本章要旨"], [86, "第一節 臨床救護要點"], [92, "第二節 安全重點"], [94, "第三節 臨床照護與病人安全的整合原則"], [101, "參考文獻"], [103, "章名頁／編撰委員"], [105, "本章要旨"], [106, "第一節 暴力風險辨識"], [109, "第二節 情境降階技巧"], [111, "第三節 現場安全應變原則"], [113, "第四節 約束原則"], [114, "第五節 與警方協同執行高風險案件"], [116, "第六節 人員與安全優先"], [118, "參考文獻"], [119, "章名頁／編撰委員"], [121, "本章要旨"], [122, "第一節 感染控制核心理念與標準防護措施"], [123, "第二節 傳播途徑防護"], [125, "第三節 PPE 的穿脫與管理"], [130, "第四節 手部衛生"], [132, "第五節 車輛與器材清潔與消毒"], [135, "第六節 職業暴露處置與疫苗接種"], [138, "第七節 病人源頭控制與安全文化"], [141, "參考文獻"], [143, "章名頁／編撰委員"], [145, "本章要旨"], [146, "第一節 人體工學與職業安全基本觀念"], [148, "第二節 正確的抬舉與操作姿勢"], [151, "第三節 輔助裝置的運用"], [152, "第四節 多人協作與溝通機制"], [153, "參考文獻"], [153, "第五節 救護車內的作業安全"], [155, "章名頁／編撰委員"], [157, "本章要旨"], [158, "第一節 本章概述與作業核心"], [162, "第二節 主動攻擊者事件 (Active Assailant) 應變"], [165, "第三節 暖區 (Warm Zone) 作業規範"], [169, "第四節 檢傷分類與傷患收集點 (CCP)"], [173, "第五節 跨單位協作 (MAC)"], [174, "第六節 戰術裝備、特殊危害與後續復原"], [176, "參考文獻"], [177, "附錄 救援任務小組 (RTF)"], [181, "章名頁／編撰委員"], [183, "本章要旨"], [184, "第一節 與病人溝通"], [186, "第二節 結構化交接"], [188, "第三節 救護紀錄表填寫"], [189, "第四節 法律責任"], [192, "參考文獻"], [193, "章名頁／編撰委員"], [195, "本章要旨"], [196, "第一節 睡眠與疲勞管理"], [199, "第二節 飲食與補水"], [202, "第三節 壓力識別"], [208, "第四節 自傷與心理危機識別"], [210, "第五節 同儕支援"], [212, "第六節 心理支持"], [214, "第七節 心理韌性 (Resilience) 建立"], [218, "參考文獻"], [219, "章名頁／編撰委員"], [221, "本章要旨"], [222, "案例學習與分析框架"], [223, "案例一 院前心電圖與轉送決策"], [225, "案例二 家暴現場的人身安全"], [227, "案例三 交接與器材檢查"], [229, "結語 從案例到文化"], [231, "編輯委員會／版權資訊"]], MODE_KEY='nfa-safer-mode', FS_KEY='nfa-safer-fs';
+const body=document.body,sidebar=document.getElementById('sidebar');
+document.getElementById('menubtn').onclick=()=>body.classList.toggle('nav');
+document.getElementById('dim').onclick=()=>body.classList.remove('nav');
+sidebar.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.getAttribute('href')&&a.getAttribute('href')[0]=='#'&&innerWidth<=900)body.classList.remove('nav');});
+document.getElementById('totop').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+addEventListener('scroll',()=>body.classList.toggle('scrolled',scrollY>800),{passive:true});
+const cursec=document.getElementById('cursec');let curLink=null;
+const links=[...sidebar.querySelectorAll('a[href^="#p"]')];
+const linkByPage={};links.forEach(a=>{const p=+a.hash.slice(2);if(!(p in linkByPage))linkByPage[p]=a;});
+function secTitle(n){let t='';for(const[p,s]of SEC){if(p<=n)t=s;else break}return t}
+const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){const n=+e.target.dataset.n;cursec.textContent=secTitle(n);let best=null;for(const p in linkByPage){if(+p<=n)best=linkByPage[p]}if(best!==curLink){curLink&&curLink.classList.remove('cur');best&&best.classList.add('cur');curLink=best;}history.replaceState(null,'','#p'+n);}}},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('.page').forEach(s=>io.observe(s));
+let TXT=null;const results=document.getElementById('results');
+async function ensureTxt(){if(!TXT)TXT=await (await fetch('text.json')).json();return TXT}
+let timer;
+document.getElementById('search').addEventListener('input',e=>{clearTimeout(timer);const q=e.target.value.trim();if(q.length<2){results.innerHTML='';return}
+ timer=setTimeout(async()=>{const txt=await ensureTxt();const ql=q.toLowerCase();const out=[];
+  for(let i=0;i<txt.length&&out.length<30;i++){const pos=txt[i].toLowerCase().indexOf(ql);
+   if(pos>=0){const s=Math.max(0,pos-18);const snip=(s>0?'…':'')+txt[i].slice(s,pos)+'<b>'+txt[i].slice(pos,pos+q.length)+'</b>'+txt[i].slice(pos+q.length,pos+q.length+30)+'…';
+    out.push('<a href="#p'+(i+1)+'"><span class="rp">p.'+(i+1)+'</span> '+snip+'</a>')}}
+  results.innerHTML=out.length?out.join(''):'<a>—</a>';},250);});
+const modebtn=document.getElementById('modebtn');
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function curPage(){return +((location.hash.match(/\d+/)||[])[0]||1);}
+let reflowLoaded=false;
+async function loadReflow(){if(reflowLoaded)return;const data=await (await fetch('reflow.json')).json();
+ document.querySelectorAll('.page').forEach(sec=>{const entry=data[(+sec.dataset.n)-1]||[0,[]];const graphic=entry[0],items=entry[1]||[];
+  const textHtml=items.map(([t,s])=>{const e=esc(s);if(t==='i')return '<figure class="rfig"><img loading="lazy" decoding="async" src="'+s+'" alt=""></figure>';if(t==='c')return '<p class="rcap">'+e+'</p>';if(t==='h')return '<h2>'+e+'</h2>';if(t==='n')return '<h3 class="note">'+e+'</h3>';return '<p>'+e+'</p>';}).join('');
+  const div=document.createElement('div');div.className='reflow';
+  if(graphic){sec.classList.add('gpage');div.innerHTML='<div class="gcap">原書第 '+sec.dataset.n+' 頁（流程圖／表單）</div><details class="gtext"><summary>展開此頁文字（供搜尋、複製）</summary>'+textHtml+'</details>';}
+  else{div.innerHTML=textHtml;}
+  sec.appendChild(div);});
+ reflowLoaded=true;}
+async function setMode(m,keep){if(m==='reflow'){modebtn.textContent='…';await loadReflow();body.classList.add('reflow');modebtn.textContent='原書版';}else{body.classList.remove('reflow');modebtn.textContent='文字版';}localStorage.setItem(MODE_KEY,m);if(keep){const el=document.getElementById('p'+keep);if(el)el.scrollIntoView();}}
+modebtn.onclick=()=>setMode(body.classList.contains('reflow')?'image':'reflow',curPage());
+function applyFs(px){document.documentElement.style.setProperty('--fs',px+'px');localStorage.setItem(FS_KEY,px);}
+let fs=+(localStorage.getItem(FS_KEY)||17);applyFs(fs);
+document.getElementById('fsdec').onclick=()=>{fs=Math.max(13,fs-1);applyFs(fs);};
+document.getElementById('fsinc').onclick=()=>{fs=Math.min(26,fs+1);applyFs(fs);};
+if(localStorage.getItem(MODE_KEY)==='reflow')setMode('reflow',curPage());
+</script>
+</body></html>
