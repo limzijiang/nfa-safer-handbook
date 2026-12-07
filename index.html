@@ -16,8 +16,9 @@ header h1{font-size:15px;margin:0;font-weight:600;white-space:nowrap;overflow:hi
 #pdfbtn{color:#fff;text-decoration:none;font-size:12px;border:1px solid rgba(255,255,255,.6);border-radius:6px;padding:4px 8px;white-space:nowrap}
 .ctrl{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.5);color:#fff;font-size:12px;border-radius:6px;padding:4px 8px;cursor:pointer;white-space:nowrap;line-height:1}
 .ctrl:active{background:rgba(255,255,255,.32)}
-#fsgrp{display:none;gap:4px}
-body.reflow #fsgrp{display:inline-flex}
+#fsgrp{display:inline-flex;gap:4px}
+body:not(.reflow) .page{width:calc(100% * var(--z,1));max-width:calc(900px * var(--z,1));flex:none}
+body:not(.reflow) #main{align-items:safe center;overflow-x:auto}
 #sidebar{position:fixed;top:52px;bottom:0;left:0;width:320px;background:var(--side);overflow-y:auto;padding:10px 8px 40px;z-index:25;border-right:1px solid #d9d2d5;transition:transform .2s;-webkit-overflow-scrolling:touch}
 #main{margin-left:320px;padding:64px 8px 40px;display:flex;flex-direction:column;align-items:center;gap:14px}
 .page{position:relative;width:100%;max-width:900px;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.15);border-radius:4px;overflow:hidden}
@@ -491,8 +492,11 @@ async function setMode(m,keep){if(m==='reflow'){modebtn.textContent='…';await 
 modebtn.onclick=()=>setMode(body.classList.contains('reflow')?'image':'reflow',curPage());
 function applyFs(px){document.documentElement.style.setProperty('--fs',px+'px');localStorage.setItem(FS_KEY,px);}
 let fs=+(localStorage.getItem(FS_KEY)||17);applyFs(fs);
-document.getElementById('fsdec').onclick=()=>{fs=Math.max(13,fs-1);applyFs(fs);};
-document.getElementById('fsinc').onclick=()=>{fs=Math.min(26,fs+1);applyFs(fs);};
+const Z_KEY=FS_KEY.replace(/-fs$/,'-zoom');let zm=+(localStorage.getItem(Z_KEY)||1);
+function applyZ(z,keep){zm=Math.round(Math.min(2.5,Math.max(.7,z))*10)/10;document.documentElement.style.setProperty('--z',zm);localStorage.setItem(Z_KEY,zm);if(keep){const el=document.getElementById('p'+keep);if(el)el.scrollIntoView();}}
+applyZ(zm);
+document.getElementById('fsdec').onclick=()=>{if(body.classList.contains('reflow')){fs=Math.max(13,fs-1);applyFs(fs);}else applyZ(zm-.1,curPage());};
+document.getElementById('fsinc').onclick=()=>{if(body.classList.contains('reflow')){fs=Math.min(26,fs+1);applyFs(fs);}else applyZ(zm+.1,curPage());};
 if(localStorage.getItem(MODE_KEY)==='reflow')setMode('reflow',curPage());
 </script>
 </body></html>
